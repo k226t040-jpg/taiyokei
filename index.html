@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+  /* 太陽系の背景を設定するエリア */
+  .solar-system {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background-image: url('solar-system-bg.jpg'); /* ここに背景画像 */
+    background-size: cover;
+  }
+  
+  /* 惑星のクリックエリア（透明なボタンのイメージ） */
+  .planet-area {
+    position: absolute;
+    cursor: pointer;
+    border-radius: 50%; /* 丸くする */
+  }
+
+  /* 地球の位置とサイズ（仮） */
+  #earth-area {
+    top: 300px;
+    left: 400px;
+    width: 50px;
+    height: 50px;
+  }
+
+  /* 特徴を表示するボックス */
+  #info-box {
+    margin-top: 20px;
+    padding: 15px;
+    border: 1px solid #ccc;
+    display: none; /* 最初は隠しておく */
+  }
+</style>
+</head>
+<body>
+
+  <h2>太陽系図鑑</h2>
+  
+  <div class="solar-system">
+    <div id="earth-area" class="planet-area" onclick="showInfo('地球', '水と生命に溢れた青い惑星です。')"></div>
+    </div>
+
+  <div id="info-box">
+    <h3 id="planet-name"></h3>
+    <p id="planet-desc"></p>
+  </div>
+
+  <script>
+    // クリックされたときに情報を表示するプログラム
+    function showInfo(name, description) {
+      document.getElementById('planet-name').innerText = name;
+      document.getElementById('planet-desc').innerText = description;
+      document.getElementById('info-box').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
